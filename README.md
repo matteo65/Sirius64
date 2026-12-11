@@ -259,7 +259,7 @@ Output files available on [test bigbrush/](https://github.com/matteo65/Sirius64/
 
 Number of session tests: **100**  
 Number of big_crush runs: **300**  
-Nomber of TestU01 statistics: **48000**  
+Number of TestU01 statistics: **48000**  
 Number of failures: **0**  
 Number of anomalies: **104**  
 Number of anomalies expected: **96.0**  
