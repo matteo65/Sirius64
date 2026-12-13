@@ -50,7 +50,6 @@ The [tools/](https://github.com/matteo65/Sirius64/blob/main/tools) directory con
 |testu01_sirius64_low32.c|Run the TestU01 test on the low 32 bits|
 |hwd.c prngs_hwd.c |Run Hamming–Weight Dependencies Test|
 |benchmark.c |Run benchmark|
-|sirius_vs_xoshiro.c|Benchmark Sirius64 vs Xoshiro256++|
 
 ## SmokeRand v.0.48-gcc-linux Tests
 We decided to use [SmokeRand](https://github.com/alvoskov/SmokeRand) (**v. 0.48-gcc-linux64**) as an initial test tool rather than Dieharder as it is a new tool that we found to be more reliable and accurate.  
