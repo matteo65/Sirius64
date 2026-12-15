@@ -17,6 +17,7 @@ import java.util.random.RandomGenerator;
  * Requires Java 17 or later.
  *
  * Reference: https://github.com/matteo65/Sirius64
+ *
  */
 public final class Sirius64Random implements RandomGenerator, Serializable {
 
