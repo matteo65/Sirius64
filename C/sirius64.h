@@ -9,6 +9,8 @@
  * 
  * Minimalist implementation
  *
+ * Reference: https://github.com/matteo65/Sirius64
+ *
  */
 
 #ifndef SIRIUS64_H
