@@ -9,6 +9,8 @@
  * 
  * Minimalist implementation
  *
+ * Reference: https://github.com/matteo65/Sirius64
+ *
  */
 
 #include "sirius64.h"
