@@ -10,6 +10,7 @@ package org.sirius64;
  * Minimalist implementation
  * 
  * Reference: https://github.com/matteo65/Sirius64
+ *
  */
 
 public class Sirius64 {
