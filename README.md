@@ -161,7 +161,7 @@ Anomalies were evenly distributed across High32, Mid32 and Low32 outputs (33, 36
 
 Overall, the results are fully consistent with the behavior expected from a high-quality random number generator and provide no evidence of systematic statistical weaknesses.
 
-Output files available on [test bigbrush/](https://github.com/matteo65/Sirius64/tree/main/testu01_bigcrush/)
+Output files available on [test bigbrush/](https://github.com/matteo65/Sirius64/tree/main/testu01_bigcrush/)  
 Report document [TestU01_BigCrush_Report.md](https://github.com/matteo65/Sirius64/tree/main/doc/TestU01_BigCrush_Report.md)
 
 Number of session tests: **100**  
