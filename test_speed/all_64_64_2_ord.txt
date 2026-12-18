@@ -1,0 +1,42 @@
+prng_benchmark v.1.0 - Copyright(C) 2026 Matteo Zapparoli
+Benchmark 64-bit output PRNG: sirius64 using direct CPU cycle measurements
+
+Date        : 2026-12-04 13:24:20
+Host        : payonlinedbtest
+OS          : Linux 4.18.0-553.120.1.el8_10.x86_64 x86_64
+Environment : VMwareVMware
+CPU         : Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz
+CPU cores   : 2
+Compiler    : GCC 13.3.1
+Affinity    : CPU 0
+
+| Generator          | Min cyc/64b | Med cyc/64b | Avg cyc/64b | Max cyc/64b | C.V.% | Quality   |
+|--------------------|-------------|-------------|-------------|-------------|-------|-----------|
+| wyrand_43          |       1.779 |       1.834 |       1.842 |       1.982 |  2.50 | GOOD      |
+| w1rand             |       1.799 |       1.857 |       1.867 |       1.979 |  2.56 | GOOD      |
+| wyranda_par        |       2.478 |       2.532 |       2.541 |       2.682 |  1.86 | GOOD      |
+| thurst             |       3.022 |       3.107 |       3.121 |       3.385 |  2.81 | GOOD      |
+| splitmix           |       3.434 |       3.484 |       3.492 |       3.575 |  1.01 | GOOD      |
+| sirius64           |       3.570 |       3.637 |       3.648 |       3.821 |  1.66 | GOOD      |
+| romumono           |       3.583 |       3.603 |       3.606 |       3.634 |  0.33 | EXCELLENT |
+| xoroshiro64*       |       3.620 |       3.663 |       3.683 |       3.938 |  1.75 | GOOD      |
+| rrmxmx             |       3.809 |       3.897 |       3.915 |       4.088 |  1.80 | GOOD      |
+| mwc64              |       3.890 |       3.908 |       3.927 |       4.114 |  1.40 | GOOD      |
+| xoroshiro64++      |       4.071 |       4.115 |       4.139 |       4.500 |  2.10 | GOOD      |
+| tf0_ctr64          |       4.099 |       4.178 |       4.204 |       4.522 |  2.18 | GOOD      |
+| wanghash64         |       4.272 |       4.371 |       4.390 |       4.640 |  2.20 | GOOD      |
+| xoroshiro64**      |       4.421 |       4.463 |       4.497 |       4.872 |  2.51 | GOOD      |
+| mwc64x             |       4.451 |       4.469 |       4.491 |       4.872 |  1.78 | GOOD      |
+| xoroshiro64aox     |       4.582 |       4.685 |       4.673 |       4.811 |  1.20 | GOOD      |
+| xorrot64           |       4.755 |       4.775 |       4.786 |       4.991 |  0.88 | EXCELLENT |
+| tf0_64sc           |       4.797 |       4.817 |       4.831 |       5.119 |  1.19 | GOOD      |
+| nasam              |       5.088 |       5.150 |       5.194 |       5.647 |  2.40 | GOOD      |
+| pelican            |       5.315 |       5.397 |       5.411 |       5.636 |  1.55 | GOOD      |
+| tf0_64sc2          |       5.366 |       5.403 |       5.412 |       5.591 |  0.78 | EXCELLENT |
+| tf0_ctr64_v2       |       5.554 |       5.647 |       5.675 |       6.001 |  1.68 | GOOD      |
+| xorrot64mn         |       5.634 |       5.674 |       5.716 |       6.036 |  1.82 | GOOD      |
+| xsh                |       5.851 |       5.875 |       5.877 |       5.916 |  0.24 | EXCELLENT |
+| xorshift64         |       5.853 |       5.885 |       5.888 |       5.965 |  0.41 | EXCELLENT |
+| xorrot64mrt        |       6.102 |       6.133 |       6.168 |       6.575 |  1.67 | GOOD      |
+| xorshift64*        |       6.148 |       6.170 |       6.193 |       6.452 |  1.09 | GOOD      |
+| xoroshiro64w16++   |       6.684 |       6.849 |       6.900 |       7.683 |  2.99 | GOOD      |

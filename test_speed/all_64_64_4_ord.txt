@@ -1,0 +1,45 @@
+prng_benchmark v.1.0 - Copyright(C) 2026 Matteo Zapparoli
+Benchmark 64-bit output PRNG using direct CPU cycle measurements
+
+Date        : 2026-12-05 06:32:46
+Host        : matteo-HP-EliteBook-840-G3
+OS          : Linux 7.0.0-44-generic x86_64
+CPU         : Intel(R) Core(TM) i5-6200U CPU @ 2.30GHz
+CPU cores   : 4
+Compiler    : GCC 15.2.0
+Affinity    : CPU 0
+
+| Generator          | Min cyc/64b | Med cyc/64b | Avg cyc/64b | Max cyc/64b | C.V.% | Quality   |
+|--------------------|-------------|-------------|-------------|-------------|-------|-----------|
+| wyranda_par        |       2.031 |       2.036 |       2.038 |       2.056 |  0.33 | EXCELLENT |
+| w1rand             |       2.270 |       2.274 |       2.278 |       2.302 |  0.40 | EXCELLENT |
+| wyrand_43          |       2.271 |       2.273 |       2.280 |       2.317 |  0.48 | EXCELLENT |
+| thurst             |       2.825 |       2.828 |       2.836 |       2.870 |  0.51 | EXCELLENT |
+| sirius64           |       3.120 |       3.123 |       3.129 |       3.184 |  0.45 | EXCELLENT |
+| splitmix           |       3.442 |       3.450 |       3.459 |       3.562 |  0.71 | EXCELLENT |
+| MMIX               |       3.452 |       3.457 |       3.462 |       3.521 |  0.45 | EXCELLENT |
+| romumono           |       3.470 |       3.475 |       3.481 |       3.516 |  0.34 | EXCELLENT |
+| xoroshiro64*       |       3.484 |       3.496 |       3.504 |       3.631 |  0.82 | EXCELLENT |
+| mwc64              |       3.494 |       3.498 |       3.502 |       3.523 |  0.27 | EXCELLENT |
+| tf0_ctr64          |       3.806 |       3.810 |       3.815 |       3.845 |  0.26 | EXCELLENT |
+| xoroshiro64**      |       3.883 |       3.887 |       3.895 |       3.922 |  0.33 | EXCELLENT |
+| rrmxmx             |       3.894 |       3.902 |       3.911 |       3.985 |  0.52 | EXCELLENT |
+| xoroshiro64++      |       3.923 |       3.928 |       3.932 |       3.969 |  0.29 | EXCELLENT |
+| wanghash64         |       3.954 |       3.961 |       3.966 |       4.001 |  0.33 | EXCELLENT |
+| lcg64sc            |       4.249 |       4.265 |       4.267 |       4.291 |  0.26 | EXCELLENT |
+| lcg64sc2           |       4.389 |       4.411 |       4.413 |       4.457 |  0.38 | EXCELLENT |
+| mwc64x             |       4.405 |       4.407 |       4.411 |       4.448 |  0.21 | EXCELLENT |
+| tf0_64sc           |       4.484 |       4.488 |       4.496 |       4.549 |  0.33 | EXCELLENT |
+| xoroshiro64aox     |       4.497 |       4.507 |       4.512 |       4.558 |  0.32 | EXCELLENT |
+| xorrot64           |       4.546 |       4.560 |       4.579 |       4.811 |  1.22 | GOOD      |
+| nasam              |       4.957 |       4.965 |       4.970 |       4.994 |  0.23 | EXCELLENT |
+| tf0_64sc2          |       5.032 |       5.051 |       5.052 |       5.081 |  0.22 | EXCELLENT |
+| pelican            |       5.096 |       5.102 |       5.137 |       5.913 |  2.91 | GOOD      |
+| xorrot64mn         |       5.162 |       5.173 |       5.176 |       5.221 |  0.27 | EXCELLENT |
+| xorshift64         |       5.253 |       5.270 |       5.299 |       5.531 |  1.55 | GOOD      |
+| xsh                |       5.254 |       5.274 |       5.300 |       5.479 |  1.27 | GOOD      |
+| xorshift64*        |       5.383 |       5.390 |       5.432 |       5.718 |  1.65 | GOOD      |
+| tf0_ctr64_v2       |       5.457 |       5.465 |       5.471 |       5.492 |  0.23 | EXCELLENT |
+| xorrot64mrt        |       5.662 |       5.666 |       5.671 |       5.696 |  0.19 | EXCELLENT |
+| xoroshiro64w16++   |       6.054 |       6.062 |       6.065 |       6.089 |  0.15 | EXCELLENT |
+| bbs64              |      25.704 |      25.740 |      25.748 |      25.833 |  0.12 | EXCELLENT |
