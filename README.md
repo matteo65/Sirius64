@@ -247,7 +247,7 @@ Sirius64 was benchmarked against 31 other pseudorandom number generators
 with 64-bit state and 64-bit output, selected from the extensive
 [SmokeRand](https://github.com/alvoskov/SmokeRand) collection.  
 
-Report available on [test_speed](https://github.com/matteo65/Sirius64/tree/main/test_speed)  
+Report available on [test_speed/](https://github.com/matteo65/Sirius64/tree/main/test_speed)  
 
 Performance was measured using [PRNG_benchmark](https://github.com/matteo65/PRNG_benchmark), a dedicated tool that
 measures CPU cycles per 64-bit output using
