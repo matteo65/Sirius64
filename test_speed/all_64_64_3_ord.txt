@@ -1,5 +1,5 @@
 prng_benchmark v.1.0 - Copyright(C) 2026 Matteo Zapparoli
-Benchmark 64-bit output PRNG: sirius64 using direct CPU cycle measurements
+Benchmark 64-bit output PRNG using direct CPU cycle measurements
 
 Date        : 2026-12-04 13:53:31
 Host        : ksd2022
