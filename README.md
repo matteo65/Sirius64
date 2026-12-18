@@ -241,7 +241,59 @@ p = 0.959
 Sirius64 has successfully passed extensive empirical validation including TestU01 BigCrush, multiple PractRand runs up to 64 TB, collision-counting experiments consistent with theoretical expectations, and more than 15 PB of Hamming-Weight Dependency testing without significant anomalies.  
 The combined evidence suggests no detectable statistical weaknesses within the tested range.  
 
-## Benchmark
-Work in progress...
+## Performance Benchmarks
+
+Sirius64 was benchmarked against 31 other pseudorandom number generators
+with 64-bit state and 64-bit output, selected from the extensive
+[SmokeRand](https://github.com/alvoskov/SmokeRand) collection.
+
+Performance was measured using **PRNG_benchmark**, a dedicated tool developed
+by Matteo Zapparoli that measures CPU cycles per 64-bit output using
+serialized timestamp counters. Multiple measurements were collected to
+assess performance and variability.
+
+Four benchmark sessions were conducted across different hardware and
+software environments, including native Linux, WSL2, and VMware, using
+GCC versions 8.5 through 15.2.
+
+### Benchmark Results
+
+The following table reports the median CPU cycles per 64-bit output
+for selected generators.
+
+| Generator | Core Ultra 7 | Xeon GCC 13 | Xeon GCC 8 | Core i5 |
+|-----------|-------------:|------------:|-----------:|--------:|
+| wyranda_par | 1.504 | 2.532 | 2.663 | 2.036 |
+| **sirius64** | **2.270** | **3.637** | **3.531** | **3.123** |
+| splitmix64 | 2.013 | 3.484 | 3.599 | 3.450 |
+| xoroshiro64* | 2.926 | 3.663 | 3.532 | 3.496 |
+| xoroshiro64++ | 2.929 | 4.115 | 4.002 | 3.928 |
+
+Lower values indicate better performance. Results are specific to the
+tested environments and compiler configurations.
+
+### Performance Assessment
+
+Sirius64 consistently ranked among the fastest generators evaluated.
+
+According to [SmokeRand statistical results](https://github.com/alvoskov/SmokeRand/blob/main/docs/results.md),
+faster alternatives such as `w1rand`, `wyrand_v43`, and `thurst` do not
+meet the same statistical quality criteria.
+
+Among the evaluated generators meeting these criteria, **Sirius64 was
+the fastest implementation relying exclusively on 64-bit integer
+arithmetic**.
+
+The faster `wyranda_par` also has a 64-bit state and produces 64-bit
+outputs, but requires 128-bit multiplication.
+
+Independent performance comparisons are also available in
+[SmokeRand](https://github.com/alvoskov/SmokeRand/blob/main/docs/results.md)
+and [Daniel Lemire's testingRNG](https://github.com/lemire/testingRNG#speed-results).
+
+Overall, Sirius64 offers an excellent balance of statistical quality,
+execution speed, and implementation simplicity, making it particularly
+suitable for applications requiring fast, high-quality 64-bit
+pseudorandom numbers.
 
 
