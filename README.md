@@ -10,22 +10,42 @@ uint64_t sirius64(uint64_t *state)
 	return 0x9e3779b97f4a7c15ull * ((*state) ^ z ^ (z >> 17));
 }
 ```
-## PRNG Comparison Table
-| Generator         |State |Practrand|TestU01|Collision 64|
-|-------------------|------|---------|-------|------------|
-| SplitMix64        |  64  |  Yes    |  Yes  |    No      |
-| Sirius64          |**64**|**Yes**  |**Yes**|  **Yes**   |
-| wyrand a_par      |  64  |  Yes    |  Yes  |    Yes     |
-| wyrand v.4.3      |  64  |  Yes    |  Yes  |    No      |
-| romutrio          | 192  |  Yes    |  Yes  |    Yes     |
-| xoshiro256**      | 256  |  Yes    |  Yes  |    Yes     |
-| Sfc64             | 256  |  Yes    |  Yes  |    Yes     |
-| xoshiro256++      | 256  |  Yes    |  Yes  |    Yes     |
-| xoroshiro128aox   | 128  |  Yes    |  Yes  |    Yes     |
-| xoroshiro128++    | 128  |  Yes    |  Yes  |    Yes     |
-| Pgc64 RXS-M-XS    |  64  |  Yes    |  Yes  |    No      |
-| Pgc64 DXSM        | 128  |  Yes    |  Yes  |    Yes     |
+## PRNG 64/64 list
 
+Sirius64 belongs to the family of PRNGs with a 64-bit state and 64-bit output. Here is the complete list.  
+Reference [SmokeRand/docs/results](https://github.com/alvoskov/SmokeRand/blob/main/docs/results.md)  
+
+| Algorithm    | Output | express | brief | default | full | cpb  | coll64 | Grade | TestU01 | PractRand |
+|--------------|--------|---------|-------|---------|------|------|--------|-------|---------|-----------|
+| bbs64        | u64    | +       | +     | +       | +    | 2.0  |        | 3.5   | Small   | 256 GiB   |
+| lcg64sc      | u64    | +       | +     | +       | +    | 0.30 | -      | 3     |+HI/+LO  | >= 16 TiB |
+| mwc64k2a2    | u64    | +       | +     | +       | +    | 0.30 | +      | 4     |         | >= 16 TiB |
+| mwc64k3a3    | u64    | +       | +     | +       | +    | 0.45 | +      | 4     |         | >= 16 TiB |
+| mwc64k3a3eq  | u64    | +       | +     | +       | +    | 0.47 | +      | 4     |         | >= 16 TiB |
+| mwc64_2p58   | u64    | 2       | ?9    | 17      | 17   | 0.26 | +      | 0     | -       | 128 KiB   |
+| nasam        | u64    | +       | +     | +       | +    | 0.13 | -      | 3     |         | >= 16 TiB |
+| pelican      | u64    | +       | +     | +       | +    | 0.20 | -      | 3     |         | >= 16 TiB |
+| rrmxmx       | u64    | +       | +     | +       | +    | 0.14 | -      | 3     |         | >= 16 TiB |
+|**sirius64**  | u64    | +       | +     | +       | +    | ~0.1 | +      | 4     |         | >= 8 TiB  |
+| splitmix     | u64    | +       | +     | +       | +    | 0.12 | -      | 3     | +       | >= 32 TiB |
+| splitmix_g1  | u64    | +       | ?1    | 1       | 2    | 0.12 | -      | 0.75  |sIL/>=CLH| 8 GiB     |
+| swbmwc64     | u64    | +       | +     | +       | +    | 0.42 | +      | 4     |+_lo/+_hi| >= 32 TiB |
+| tf0_64sc2    | u64    | +       | ?+    | +       | +    | 0.40 | -      | 3     |         | >= 16 TiB |
+| tf0_ctr64    | u64    | +       | ?+    | +       | +    | 0.13 | -      | 3     |         | >= 8 TiB  |
+| tf0mwc64     | u64    | +       | +     | +       | +    | 0.30 | +      | 4     |+h/+l/+il| >= 16 TiB |
+| thurst:v1    | u64    | +       | ?1    | 1       | 1    | <0.1 | +      | 2     |         | 1 TiB     |
+| thurst:v2    | u64    | +       | ?+    | +       | +    | <0.1 | +      | 3.5   |         | 1 TiB     |
+| w1rand       | u64    | +       | +     | +       | +    | ~0.1 | -(>)   | 3     |         | 1 TiB     |
+| wanghash64   | u64    | +       | ?1    | 1       | 1    | 0.15 | -      | 1     |+H/+L/sIL| 16 GiB    |
+| wyranda_par  | u64    | +       | +     | +       | +    | ~0.1 | +      | 4     |         | >= 16 TiB |
+| xorrot64     | u64    | 2       | ?3    | 5/6     | 9    | 0.33 | -      | 0     | -       | 32 KiB    |
+| xorrot64mrt  | u64    | +       | +     | +       | +    | 0.44 | -      | 3     |         | >= 8 TiB  |
+| xorrot64mn   | u64    | +       | +     | +       | +    | 0.44 | -(<)   | 3     |         | >= 16 TiB |
+| xorrot64w8sc | u64    | +       | +     | +       | +    | 3.2  |        | 3.5   | +       | 64 GiB    |
+| xorshift64   | u64    | 2       | ?6    | 12      | 15/16| 0.49 | -      | 0     | -       | 32 KiB    |
+| xorshift64st | u64    | 1       | ?1    | 3       | 5    | 0.48 | -      | 1.75  |S_lo/+_hi| 512 KiB   |
+| xsh          | u64    | 2       | 9     | ?14     | ?18  | 0.43 | -      | 0     | -       | 32 KiB    |
+ 
 ## Summary
 
 In contrast to traditional high-speed generators that often exhibit structural vulnerabilities under prolonged empirical testing, Sirius64 demonstrates flawless empirical behavior. It successfully clears all standard comprehensive testing suites, including deep **PractRand** evaluations and strict **collision tests**, proving capable of generating ideal, indistinguishable white noise.  
