@@ -64,11 +64,11 @@ The [tools/](https://github.com/matteo65/Sirius64/blob/main/tools) directory con
 
 |Source         |   Note   |
 |---------------|------------------------------|
-|sirius64gen.c  |Writes a continuous stream of binary numbers to stdout|
-|testu01_sirius64_high32.c|Run the TestU01 test on the high 32 bits|
-|testu01_sirius64_mid32.c|Run the TestU01 test on the middle 32 bits|
-|testu01_sirius64_low32.c|Run the TestU01 test on the low 32 bits|
-|hwd.c prngs_hwd.c |Run Hamming–Weight Dependencies Test|
+|[sirius64gen.c](https://github.com/matteo65/Sirius64/blob/main/tools/sirius64gen.c) | Writes a continuous stream of binary numbers to stdout|
+|[testu01_sirius64_high32.c](https://github.com/matteo65/Sirius64/blob/main/tools/testu01_sirius64_high32.c) | Run the TestU01 test on the high 32 bits|
+|[testu01_sirius64_mid32.c](https://github.com/matteo65/Sirius64/blob/main/tools/testu01_sirius64_mid32.c) | Run the TestU01 test on the middle 32 bits|
+|[testu01_sirius64_low32.c](https://github.com/matteo65/Sirius64/blob/main/tools/testu01_sirius64_low32.c) | Run the TestU01 test on the low 32 bits|
+|[hwd.c](https://github.com/matteo65/Sirius64/blob/main/tools/hwd.c) | Run Hamming–Weight Dependencies Test|
 
 ## SmokeRand v.0.48-gcc-linux Tests
 We decided to use [SmokeRand](https://github.com/alvoskov/SmokeRand) (**v. 0.48-gcc-linux64**) as an initial test tool rather than Dieharder as it is a new tool that we found to be more reliable and accurate.  
