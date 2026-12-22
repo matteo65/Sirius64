@@ -13,7 +13,7 @@ uint64_t sirius64(uint64_t *state)
 ## PRNG 64/64 list
 
 Sirius64 belongs to the family of PRNGs with a 64-bit state and 64-bit output. Here is the complete list.  
-Reference [SmokeRand/docs/results](https://github.com/alvoskov/SmokeRand/blob/main/docs/results.md)  
+Reference: [SmokeRand/docs/results](https://github.com/alvoskov/SmokeRand/blob/main/docs/results.md)  
 
 | Algorithm    | Output | express | brief | default | full | cpb  | coll64 | Grade | TestU01 | PractRand |
 |--------------|--------|---------|-------|---------|------|------|--------|-------|---------|-----------|
