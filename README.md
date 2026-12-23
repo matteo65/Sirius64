@@ -102,7 +102,7 @@ The **broad campaign** provides extensive seed coverage, while the **deep campai
 Together, these approaches assess both cross-seed robustness and long-range statistical behavior.
 
 ## Broad Campaign
-- 200 independent `RNG_test` runs.
+- 200 independent `RNG_test` runs  (random seeds).
 - Each run covered the range from **1 GB to 1 TB**.
 - Designed to evaluate consistency across a large number of initial states and seeds.
 - Report available on [practrand_test.txt](https://github.com/matteo65/Sirius64/blob/main/test_practrand/practrand_test.txt)
@@ -184,7 +184,7 @@ Overall, the results are fully consistent with the behavior expected from a high
 Output files available on [test bigbrush/](https://github.com/matteo65/Sirius64/tree/main/testu01_bigcrush/)  
 Report document [TestU01_BigCrush_Report.md](https://github.com/matteo65/Sirius64/tree/main/doc/TestU01_BigCrush_Report.md)
 
-Number of session tests: **100**  
+Number of session tests: **100** (random seeds)  
 Number of big_crush runs: **300**  
 Number of TestU01 statistics: **48000**  
 Number of failures: **0**  
