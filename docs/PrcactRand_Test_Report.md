@@ -4,7 +4,7 @@ PRNG: **Sirius64**
 
 **Report file:** [practrand_test.txt](https://github.com/matteo65/Sirius64/tree/main/test_practrand/practrand_test.txt)
 
-Total PractRand reports: **200**  
+Total PractRand reports: **200** (random seeds)  
 Reports without anomalies: **90**  
 Reports with anomalies: **110**  
 Total Test Stages: **2200**  
